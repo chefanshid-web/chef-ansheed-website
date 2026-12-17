@@ -4,5 +4,8 @@ _design/
 *.crt
 *.heic
 *.HEIC
+EID_*.pdf
+New folder/
+chef-ansheed-website/
 Thumbs.db
 desktop.ini
