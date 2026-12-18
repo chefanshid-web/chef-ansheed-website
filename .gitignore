@@ -1,0 +1,12 @@
+.hallmark/
+_preview.html
+_design/
+*.crt
+*.heic
+*.HEIC
+EID_*.pdf
+New folder/
+chef-ansheed-website/
+PROGRESS.md
+Thumbs.db
+desktop.ini
