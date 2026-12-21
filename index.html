@@ -65,11 +65,14 @@
     <style>
         /* ---------- Scoped Floating Obsidian & Champagne Tokens ---------- */
         :root {
-            --champagne-hairline: rgba(212, 175, 55, 0.22);
-            --champagne-hairline-hover: rgba(226, 201, 146, 0.48);
-            --obsidian-glass: rgba(16, 16, 22, 0.72);
-            --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(245, 242, 234, 0.05);
-            --shadow-float-hover: 0 34px 80px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(212, 175, 55, 0.14), inset 0 1px 0 rgba(245, 242, 234, 0.08);
+            --champagne-hairline: rgba(212, 175, 55, 0.34);
+            --champagne-hairline-strong: rgba(226, 201, 146, 0.58);
+            --champagne-hairline-hover: rgba(235, 212, 158, 0.78);
+            --obsidian-glass: rgba(14, 14, 20, 0.80);
+            --obsidian-glass-strong: rgba(12, 12, 18, 0.90);
+            --champagne-ambient: rgba(201, 169, 110, 0.12);
+            --shadow-float: 0 22px 54px rgba(0, 0, 0, 0.66), 0 0 0 1px rgba(212, 175, 55, 0.14), 0 10px 34px rgba(201, 169, 110, 0.08), inset 0 1px 0 rgba(245, 242, 234, 0.10);
+            --shadow-float-hover: 0 32px 72px rgba(0, 0, 0, 0.76), 0 0 0 1px rgba(226, 201, 146, 0.34), 0 14px 44px rgba(201, 169, 110, 0.16), inset 0 1px 0 rgba(245, 242, 234, 0.15);
         }
 
         /* ---------- Ambient Grain & Atmosphere ---------- */
@@ -232,18 +235,24 @@
             top: 0;
             inset-inline: 0;
             z-index: var(--z-nav);
-            padding-block: 18px;
+            padding-block: 16px;
+            background: linear-gradient(180deg, rgba(7, 7, 9, 0.78) 0%, rgba(12, 12, 18, 0.42) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.30);
             transition: background var(--dur-med) var(--ease-lux),
                         border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux),
                         padding var(--dur-med) var(--ease-lux);
-            border-bottom: 1px solid transparent;
         }
         .site-nav.is-scrolled {
-            background: rgba(7, 7, 9, 0.86);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom-color: var(--hairline);
-            padding-block: 13px;
+            background: rgba(10, 10, 14, 0.90);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom-color: var(--champagne-hairline);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.56), inset 0 -1px 0 rgba(226, 201, 146, 0.08);
+            padding-block: 12px;
         }
         .nav-inner {
             max-width: var(--container);
@@ -415,6 +424,43 @@
             flex-direction: column;
             align-items: flex-start;
         }
+        /* Floating Hero Status Pill */
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(22, 22, 30, 0.84) 0%, rgba(12, 12, 16, 0.92) 100%);
+            border: 1px solid var(--champagne-hairline-strong);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), 0 0 24px rgba(201, 169, 110, 0.14), inset 0 1px 0 rgba(245, 242, 234, 0.12);
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            max-width: 100%;
+            animation: heroPillFloat 6.2s ease-in-out infinite;
+        }
+        .hero-pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold-bright);
+            box-shadow: 0 0 0 3px rgba(226, 201, 146, 0.22), 0 0 10px rgba(226, 201, 146, 0.7);
+            flex: none;
+        }
+        @keyframes heroPillFloat {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -3px, 0); }
+        }
+        @keyframes heroFrameLevitate {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -7px, 0); }
+        }
         .hero-title {
             margin-top: 22px;
             font-size: var(--text-display);
@@ -467,23 +513,39 @@
             justify-self: end;
             width: 100%;
             max-width: 480px;
+            animation: heroFrameLevitate 7.6s ease-in-out infinite;
+            will-change: transform;
+        }
+        .hero-media:hover {
+            animation-play-state: paused;
+        }
+        .hero-media::before {
+            content: "";
+            position: absolute;
+            inset: -14px;
+            border-radius: 10px;
+            background: radial-gradient(ellipse 68% 68% at 50% 45%, rgba(201, 169, 110, 0.24) 0%, rgba(201, 169, 110, 0.06) 48%, transparent 74%);
+            pointer-events: none;
+            z-index: 0;
         }
         .hero-frame {
             position: relative;
+            z-index: 1;
             aspect-ratio: 3 / 4;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             overflow: hidden;
-            border: 1px solid var(--hairline-strong);
+            border: 1px solid var(--champagne-hairline-strong);
             box-shadow:
-                0 32px 90px rgba(0, 0, 0, 0.72),
-                0 0 0 1px rgba(245, 242, 234, 0.04) inset;
+                0 34px 92px rgba(0, 0, 0, 0.78),
+                0 0 0 1px rgba(245, 242, 234, 0.08) inset,
+                0 12px 42px rgba(201, 169, 110, 0.14);
             background: var(--bg-charcoal);
         }
         .hero-frame::after {
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(7, 7, 9, 0.04) 0%, transparent 45%, rgba(7, 7, 9, 0.52) 100%);
+            background: linear-gradient(180deg, rgba(7, 7, 9, 0.14) 0%, transparent 42%, rgba(7, 7, 9, 0.56) 100%);
             pointer-events: none;
         }
         .hero-frame picture,
@@ -498,23 +560,53 @@
         .hero-frame:hover img {
             transform: scale(1.028);
         }
+        .hero-float-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(10, 10, 14, 0.80);
+            border: 1px solid var(--champagne-hairline-strong);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(245, 242, 234, 0.12);
+            font-size: 0.66rem;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            white-space: nowrap;
+        }
         .hero-caption {
             position: absolute;
-            left: 20px;
-            right: 20px;
-            bottom: 18px;
-            z-index: 2;
+            left: 14px;
+            right: 14px;
+            bottom: 14px;
+            z-index: 3;
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
-            gap: 12px;
-            font-size: 0.72rem;
-            letter-spacing: 0.16em;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: rgba(10, 10, 14, 0.82);
+            border: 1px solid var(--champagne-hairline);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(245, 242, 234, 0.10);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--ink-ivory);
         }
         .hero-caption .tag {
             color: var(--gold-bright);
+            white-space: nowrap;
         }
         .hero-corner {
             position: absolute;
@@ -603,12 +695,29 @@
             position: relative;
             padding-block: var(--section-gap);
             border-bottom: 1px solid var(--hairline);
+            background: var(--bg-obsidian);
         }
         .section--alt {
             background: var(--bg-charcoal);
         }
         .section--compact {
             padding-block: var(--section-gap-s);
+        }
+        /* Ambient Champagne Backlight for Elevated Floating Glass */
+        #reel,
+        #ventures,
+        #gallery {
+            background:
+                radial-gradient(ellipse 68% 42% at 18% 22%, rgba(201, 169, 110, 0.09) 0%, transparent 72%),
+                radial-gradient(ellipse 60% 38% at 84% 76%, rgba(201, 169, 110, 0.07) 0%, transparent 70%),
+                var(--bg-charcoal);
+        }
+        #experience,
+        #brigade {
+            background:
+                radial-gradient(ellipse 65% 40% at 82% 20%, rgba(201, 169, 110, 0.08) 0%, transparent 72%),
+                radial-gradient(ellipse 58% 36% at 16% 78%, rgba(201, 169, 110, 0.07) 0%, transparent 70%),
+                var(--bg-obsidian);
         }
 
         /* ---------- About / Profile ---------- */
@@ -1458,14 +1567,23 @@
         }
         .mosaic-cap {
             position: absolute;
-            left: 16px;
-            right: 16px;
-            bottom: 14px;
+            left: 12px;
+            bottom: 12px;
+            max-width: calc(100% - 24px);
             z-index: 2;
-            font-size: 0.78rem;
-            letter-spacing: 0.14em;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(10, 10, 14, 0.78);
+            border: 1px solid var(--champagne-hairline);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-size: 0.7rem;
+            letter-spacing: 0.13em;
             text-transform: uppercase;
             color: var(--ink-ivory);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .archive-cta {
             position: relative;
@@ -1512,15 +1630,21 @@
             .mosaic-item:hover {
                 position: relative;
                 z-index: 2;
+                transform: perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, -5px, 0);
                 border-color: var(--champagne-hairline-hover);
                 box-shadow: var(--shadow-float-hover);
             }
             .mosaic-item:hover img {
                 transform: scale(1.06);
             }
+            .mosaic-item:hover .mosaic-cap {
+                border-color: var(--champagne-hairline-hover);
+                color: var(--gold-bright);
+            }
             .archive-cta:hover {
                 position: relative;
                 z-index: 2;
+                transform: perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, -4px, 0);
                 border-color: var(--champagne-hairline-hover);
                 box-shadow: var(--shadow-float-hover);
             }
@@ -1616,11 +1740,93 @@
             color: var(--gold-bright);
         }
 
+        /* ---------- Floating Bottom Quick-Nav & Enquiry Dock ---------- */
+        .floating-dock {
+            position: fixed;
+            left: 50%;
+            bottom: max(16px, env(safe-area-inset-bottom));
+            transform: translate3d(-50%, 0, 0);
+            z-index: calc(var(--z-nav) + 10);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            max-width: calc(100vw - 24px);
+            padding: 6px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(20, 20, 28, 0.88) 0%, rgba(10, 10, 14, 0.94) 100%);
+            border: 1px solid var(--champagne-hairline-strong);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 56px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(245, 242, 234, 0.06) inset, 0 0 28px rgba(201, 169, 110, 0.14);
+            transition: opacity var(--dur-med) var(--ease-lux), transform var(--dur-med) var(--ease-lux);
+        }
+        .floating-dock.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translate3d(-50%, 16px, 0);
+        }
+        .floating-dock a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            padding: 0 13px;
+            border-radius: 999px;
+            font-family: var(--font-body);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            white-space: nowrap;
+            transition: color var(--dur-fast) var(--ease-lux),
+                        background var(--dur-fast) var(--ease-lux),
+                        border-color var(--dur-fast) var(--ease-lux);
+        }
+        .floating-dock a:hover,
+        .floating-dock a.is-active {
+            color: var(--gold-bright);
+            background: rgba(201, 169, 110, 0.14);
+        }
+        .floating-dock .dock-cta {
+            background: var(--gold);
+            color: #09090b;
+            font-weight: 600;
+            padding-inline: 16px;
+            margin-inline-start: 2px;
+        }
+        .floating-dock .dock-cta:hover,
+        .floating-dock .dock-cta.is-active {
+            background: var(--gold-bright);
+            color: #09090b;
+        }
+        .floating-dock .dock-desktop-only {
+            display: inline-flex;
+        }
+        @media (max-width: 639px) {
+            .floating-dock {
+                gap: 2px;
+                padding: 5px;
+            }
+            .floating-dock a {
+                min-height: 34px;
+                padding: 0 10px;
+                font-size: 0.62rem;
+                letter-spacing: 0.1em;
+            }
+            .floating-dock .dock-cta {
+                padding-inline: 13px;
+            }
+            .floating-dock .dock-desktop-only {
+                display: none;
+            }
+        }
+
         /* ---------- Footer ---------- */
         footer {
             background: var(--bg-obsidian);
             border-top: 1px solid var(--hairline);
-            padding-block: 32px;
+            padding-block: 32px 92px;
         }
         .footer-inner {
             max-width: var(--container);
@@ -1956,6 +2162,13 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+            .hero-pill,
+            .hero-media,
+            .scroll-cue-line,
+            .marquee-track {
+                animation: none !important;
+                transform: none !important;
+            }
             .event-card,
             .event-card.is-visible,
             .event-card.is-visible:hover {
@@ -1978,6 +2191,9 @@
             .archive-cta:hover,
             #open-food-gallery {
                 transform: none !important;
+            }
+            .floating-dock {
+                transform: translate3d(-50%, 0, 0) !important;
             }
         }
     </style>
@@ -2033,7 +2249,7 @@
 
             <div class="hero-grid">
                 <div class="hero-copy">
-                    <span class="eyebrow">Michelin Guide Kitchen · Abu Dhabi</span>
+                    <span class="hero-pill"><span class="hero-pill-dot" aria-hidden="true"></span>Michelin Guide Kitchen · Abu Dhabi</span>
                     <h1 class="hero-title">
                         Chef
                         <span class="gold-italic">Ansheed</span>
@@ -2056,6 +2272,7 @@
                 <div class="hero-media">
                     <span class="hero-corner hero-corner--tl" aria-hidden="true"></span>
                     <div class="hero-frame">
+                        <span class="hero-float-badge">7+ Yrs · 5-Star UAE</span>
                         <picture>
                             <source srcset="images/cover-hero.webp" type="image/webp">
                             <img src="images/cover-hero.jpg" width="1200" height="1600" alt="Chef Ansheed with culinary collaborators at Sand and Koal, Emirates Palace" fetchpriority="high" decoding="async">
@@ -2613,6 +2830,16 @@
         </div>
     </footer>
 
+    <!-- Floating Obsidian & Champagne Quick-Nav Dock -->
+    <nav class="floating-dock" id="floating-dock" aria-label="Quick section navigation">
+        <a href="#reel">Reel</a>
+        <a href="#experience">Work</a>
+        <a href="#ventures" class="dock-desktop-only">Ventures</a>
+        <a href="#brigade" class="dock-desktop-only">Brigade</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact" class="dock-cta">Enquire</a>
+    </nav>
+
     <!-- Full Plate Archive Lightbox (lazy-loaded, deduplicated, URL-encoded) -->
     <div class="lightbox" id="food-lightbox" hidden role="dialog" aria-modal="true" aria-label="The Plate Archive">
         <div class="lightbox-panel">
@@ -2659,11 +2886,22 @@
             /* ---------- 2. Mobile Drawer Menu ---------- */
             var toggleBtn = document.getElementById('nav-toggle');
             var drawer = document.getElementById('mobile-drawer');
+            var floatingDock = document.getElementById('floating-dock');
+            function syncDockVisibility() {
+                if (!floatingDock) return;
+                var lb = document.getElementById('food-lightbox');
+                var vw = document.getElementById('photo-viewer');
+                var hide = drawer.classList.contains('is-open') ||
+                           (lb && !lb.hidden) ||
+                           (vw && !vw.hidden);
+                floatingDock.classList.toggle('is-hidden', hide);
+            }
             function setDrawer(open) {
                 toggleBtn.setAttribute('aria-expanded', String(open));
                 drawer.classList.toggle('is-open', open);
                 drawer.setAttribute('aria-hidden', String(!open));
                 document.body.style.overflow = open ? 'hidden' : '';
+                syncDockVisibility();
             }
             toggleBtn.addEventListener('click', function () {
                 setDrawer(!drawer.classList.contains('is-open'));
@@ -2674,18 +2912,32 @@
 
             /* ---------- 3. Scroll Reveal ---------- */
             var reveals = document.querySelectorAll('.reveal');
+            function revealEl(el) {
+                el.classList.add('is-visible');
+                if (el.classList.contains('upcoming-banner')) {
+                    el.classList.add('is-levitate-ready');
+                }
+            }
             if ('IntersectionObserver' in window) {
                 var io = new IntersectionObserver(function (entries) {
                     entries.forEach(function (entry) {
                         if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
+                            revealEl(entry.target);
                             io.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-                reveals.forEach(function (el) { io.observe(el); });
+                }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
+                var vhInit = window.innerHeight || document.documentElement.clientHeight || 900;
+                reveals.forEach(function (el) {
+                    var r = el.getBoundingClientRect();
+                    if (r.top < vhInit + 40) {
+                        revealEl(el);
+                    } else {
+                        io.observe(el);
+                    }
+                });
             } else {
-                reveals.forEach(function (el) { el.classList.add('is-visible'); });
+                reveals.forEach(revealEl);
             }
 
             /* ---------- 4. Event Film Custom Controls ---------- */
@@ -2892,6 +3144,7 @@
                 if (renderedCount === 0) renderNextBatch();
                 lightbox.hidden = false;
                 document.body.style.overflow = 'hidden';
+                syncDockVisibility();
             }
 
             function closeLightbox() {
@@ -2899,6 +3152,7 @@
                 if (viewer.hidden && !drawer.classList.contains('is-open')) {
                     document.body.style.overflow = '';
                 }
+                syncDockVisibility();
             }
 
             function openViewer(idx, items) {
@@ -2913,6 +3167,7 @@
                 viewerIndex.textContent = (currentIdx + 1) + ' / ' + activeViewerItems.length;
                 viewer.hidden = false;
                 document.body.style.overflow = 'hidden';
+                syncDockVisibility();
             }
 
             function closeViewer() {
@@ -2921,6 +3176,7 @@
                 if (lightbox.hidden && !drawer.classList.contains('is-open')) {
                     document.body.style.overflow = '';
                 }
+                syncDockVisibility();
             }
 
             eventPhotoButtons.forEach(function (btn, idx) {
@@ -3085,6 +3341,25 @@
                         archiveBtn.style.transform = '';
                     });
                 }
+            }
+
+            /* ---------- 8. Floating Dock Active Section Highlight ---------- */
+            if (floatingDock && 'IntersectionObserver' in window) {
+                var dockLinks = Array.prototype.slice.call(floatingDock.querySelectorAll('a[href^="#"]'));
+                var dockTargets = dockLinks.map(function (a) {
+                    return document.querySelector(a.getAttribute('href'));
+                }).filter(Boolean);
+                var dockIO = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            var id = '#' + entry.target.id;
+                            dockLinks.forEach(function (a) {
+                                a.classList.toggle('is-active', a.getAttribute('href') === id);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+                dockTargets.forEach(function (sec) { dockIO.observe(sec); });
             }
         })();
     </script>
