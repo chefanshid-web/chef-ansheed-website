@@ -63,6 +63,15 @@
     </script>
 
     <style>
+        /* ---------- Scoped Floating Obsidian & Champagne Tokens ---------- */
+        :root {
+            --champagne-hairline: rgba(212, 175, 55, 0.22);
+            --champagne-hairline-hover: rgba(226, 201, 146, 0.48);
+            --obsidian-glass: rgba(16, 16, 22, 0.72);
+            --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(245, 242, 234, 0.05);
+            --shadow-float-hover: 0 34px 80px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(212, 175, 55, 0.14), inset 0 1px 0 rgba(245, 242, 234, 0.08);
+        }
+
         /* ---------- Ambient Grain & Atmosphere ---------- */
         body::before {
             content: "";
@@ -664,18 +673,50 @@
             gap: clamp(36px, 5vw, 64px);
         }
         .event-card {
-            background: var(--bg-graphite);
-            border: 1px solid var(--hairline-strong);
+            --parallax-y: 0px;
+            position: relative;
+            background: linear-gradient(180deg, rgba(22, 22, 30, 0.80) 0%, rgba(12, 12, 16, 0.88) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--champagne-hairline);
             border-radius: var(--radius-sm);
             overflow: hidden;
-            box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
+            box-shadow: var(--shadow-float);
+            transition: opacity 0.85s var(--ease-lux),
+                        transform 0.85s var(--ease-lux),
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
+        }
+        .event-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            border-radius: inherit;
+            background:
+                linear-gradient(90deg, transparent 0%, rgba(226, 201, 146, 0.34) 18%, rgba(212, 175, 55, 0.18) 50%, rgba(226, 201, 146, 0.34) 82%, transparent 100%) top / 100% 1px no-repeat,
+                linear-gradient(var(--champagne-hairline-hover), var(--champagne-hairline-hover)) top left / 20px 1px no-repeat,
+                linear-gradient(var(--champagne-hairline-hover), var(--champagne-hairline-hover)) top left / 1px 20px no-repeat,
+                linear-gradient(var(--champagne-hairline-hover), var(--champagne-hairline-hover)) bottom right / 20px 1px no-repeat,
+                linear-gradient(var(--champagne-hairline-hover), var(--champagne-hairline-hover)) bottom right / 1px 20px no-repeat;
+        }
+        .event-card.is-visible {
+            opacity: 1;
+            transform: translate3d(0, var(--parallax-y, 0px), 0);
+        }
+        .event-card.is-visible.is-parallax-ready {
+            transition: opacity 0.85s var(--ease-lux),
+                        transform 0.14s ease-out,
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
         }
         .event-media {
-            background: #040405;
-            border-bottom: 1px solid var(--hairline);
+            background: rgba(7, 7, 9, 0.68);
+            border-bottom: 1px solid var(--champagne-hairline);
         }
         .event-media--video {
-            background: radial-gradient(ellipse 65% 75% at 50% 50%, rgba(201, 169, 110, 0.08) 0%, var(--bg-obsidian) 75%);
+            background: radial-gradient(ellipse 65% 75% at 50% 50%, rgba(201, 169, 110, 0.08) 0%, rgba(7, 7, 9, 0.82) 75%);
             padding: clamp(12px, 1.8vw, 20px);
             display: flex;
             justify-content: center;
@@ -685,7 +726,7 @@
             width: 100%;
             max-width: 560px;
             margin-inline: auto;
-            border: 1px solid var(--hairline);
+            border: 1px solid var(--champagne-hairline);
             border-radius: var(--radius-sm);
             overflow: hidden;
             background: #040405;
@@ -733,7 +774,7 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: clamp(12px, 1.8vw, 20px);
             padding: clamp(12px, 1.8vw, 20px);
-            background: var(--bg-obsidian);
+            background: rgba(7, 7, 9, 0.72);
         }
         .event-photo-btn {
             position: relative;
@@ -741,14 +782,11 @@
             width: 100%;
             aspect-ratio: 4 / 5;
             overflow: hidden;
-            border: 1px solid var(--hairline);
+            border: 1px solid var(--champagne-hairline);
             border-radius: var(--radius-sm);
             background: var(--bg-charcoal);
             cursor: zoom-in;
             transition: border-color var(--dur-med) var(--ease-lux);
-        }
-        .event-photo-btn:hover {
-            border-color: var(--gold);
         }
         .event-photo-btn picture,
         .event-photo-btn img {
@@ -758,8 +796,23 @@
             display: block;
             transition: transform 0.9s var(--ease-lux);
         }
-        .event-photo-btn:hover img {
-            transform: scale(1.03);
+        @media (hover: hover) and (pointer: fine) {
+            .event-card.is-visible:hover {
+                transform: translate3d(0, calc(var(--parallax-y, 0px) - 5px), 0);
+                border-color: var(--champagne-hairline-hover);
+                box-shadow: var(--shadow-float-hover);
+                z-index: 2;
+                transition: opacity 0.85s var(--ease-lux),
+                            transform var(--dur-med) var(--ease-lux),
+                            border-color var(--dur-med) var(--ease-lux),
+                            box-shadow var(--dur-med) var(--ease-lux);
+            }
+            .event-photo-btn:hover {
+                border-color: var(--champagne-hairline-hover);
+            }
+            .event-photo-btn:hover img {
+                transform: scale(1.03);
+            }
         }
         .event-photo-hint {
             position: absolute;
@@ -868,21 +921,80 @@
 
         /* ---------- Career Experience (The Work) ---------- */
         .experience-list {
+            position: relative;
             display: flex;
             flex-direction: column;
-            border-top: 1px solid var(--hairline);
+            gap: clamp(22px, 2.8vw, 34px);
+            padding-inline-start: 40px;
+        }
+        .experience-list::before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            left: 10px;
+            width: 1px;
+            pointer-events: none;
+            background: linear-gradient(180deg, transparent 0%, rgba(212, 175, 55, 0.34) 12%, rgba(212, 175, 55, 0.34) 88%, transparent 100%);
         }
         .exp-row {
+            position: relative;
             display: grid;
-            grid-template-columns: 72px minmax(0, 0.95fr) minmax(0, 1.15fr);
-            gap: clamp(20px, 3vw, 48px);
+            grid-template-columns: 56px minmax(0, 0.95fr) minmax(0, 1.15fr);
+            gap: clamp(20px, 3vw, 44px);
             align-items: center;
-            padding-block: clamp(28px, 4vw, 48px);
-            border-bottom: 1px solid var(--hairline);
-            transition: background var(--dur-med) var(--ease-lux);
+            padding: clamp(24px, 3.2vw, 38px);
+            background: linear-gradient(135deg, rgba(20, 20, 28, 0.78) 0%, rgba(12, 12, 16, 0.86) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--champagne-hairline);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-float);
+            transition: opacity 0.85s var(--ease-lux),
+                        transform 0.85s var(--ease-lux),
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
         }
-        .exp-row:hover .exp-media img {
-            transform: scale(1.045);
+        .exp-row::before {
+            content: "";
+            position: absolute;
+            top: clamp(32px, 3.8vw, 46px);
+            left: -35px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--bg-obsidian);
+            border: 1px solid rgba(212, 175, 55, 0.58);
+            box-shadow: 0 0 0 4px rgba(7, 7, 9, 0.9), 0 0 12px rgba(212, 175, 55, 0.22);
+            pointer-events: none;
+            z-index: 2;
+            transition: background var(--dur-med) var(--ease-lux),
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
+        }
+        .experience-list .exp-row:nth-child(1) { transition-delay: 0ms; }
+        .experience-list .exp-row:nth-child(2) { transition-delay: 90ms; }
+        .experience-list .exp-row:nth-child(3) { transition-delay: 180ms; }
+        .experience-list .exp-row:nth-child(4) { transition-delay: 270ms; }
+        .exp-row.is-visible {
+            transform: translate3d(0, 0, 0);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .exp-row.is-visible:hover {
+                transform: translate3d(0, -4px, 0);
+                border-color: var(--champagne-hairline-hover);
+                box-shadow: var(--shadow-float-hover);
+                transition-delay: 0ms;
+                z-index: 2;
+            }
+            .exp-row:hover::before {
+                background: var(--gold-bright);
+                border-color: var(--gold-bright);
+                box-shadow: 0 0 0 4px rgba(7, 7, 9, 0.9), 0 0 14px rgba(226, 201, 146, 0.45);
+            }
+            .exp-row:hover .exp-media img {
+                transform: scale(1.045);
+            }
         }
         .exp-index {
             font-family: var(--font-display);
@@ -966,23 +1078,57 @@
         }
 
         /* ---------- Own Restaurants & Ventures ---------- */
+        @keyframes ventureLevitateA {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -5px, 0); }
+        }
+        @keyframes ventureLevitateB {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -6px, 0); }
+        }
+        @keyframes ventureLevitateBanner {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -4px, 0); }
+        }
         .ventures-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: var(--gap-grid);
         }
         .venture-card {
-            background: var(--bg-graphite);
-            border: 1px solid var(--hairline);
+            position: relative;
+            background: linear-gradient(165deg, rgba(22, 22, 30, 0.80) 0%, rgba(12, 12, 16, 0.88) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--champagne-hairline);
             border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-float);
             overflow: hidden;
-            transition: border-color var(--dur-med) var(--ease-lux), transform var(--dur-med) var(--ease-lux);
+            will-change: transform;
+            transition: border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
         }
-        .venture-card:hover {
-            border-color: var(--hairline-strong);
-            transform: translateY(-4px);
+        .venture-card:nth-child(1) {
+            animation: ventureLevitateA 7.4s ease-in-out 0s infinite;
+        }
+        .venture-card:nth-child(2) {
+            animation: ventureLevitateB 8.6s ease-in-out -2.8s infinite;
+        }
+        .venture-card::after,
+        .upcoming-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            border-radius: inherit;
+            opacity: 0;
+            background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 72%);
+            transition: opacity var(--dur-med) var(--ease-lux);
         }
         .venture-media {
+            position: relative;
+            z-index: 2;
             aspect-ratio: 16 / 10;
             overflow: hidden;
             background: var(--bg-obsidian);
@@ -993,10 +1139,9 @@
             object-fit: cover;
             transition: transform 0.9s var(--ease-lux);
         }
-        .venture-card:hover .venture-media img {
-            transform: scale(1.04);
-        }
         .venture-body {
+            position: relative;
+            z-index: 2;
             padding: clamp(24px, 3vw, 34px);
             display: flex;
             flex-direction: column;
@@ -1018,16 +1163,50 @@
             line-height: 1.7;
         }
         .upcoming-banner {
+            position: relative;
+            overflow: hidden;
             margin-top: var(--gap-grid);
             padding: clamp(28px, 3.5vw, 44px);
-            background: linear-gradient(120deg, var(--bg-graphite) 0%, rgba(201, 169, 110, 0.06) 100%);
-            border: 1px solid var(--hairline-strong);
+            background: linear-gradient(120deg, rgba(20, 20, 28, 0.80) 0%, rgba(201, 169, 110, 0.08) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--champagne-hairline);
             border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-float);
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 24px;
+            transition: opacity 0.85s var(--ease-lux),
+                        transform 0.85s var(--ease-lux),
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
+        }
+        .upcoming-banner.is-visible.is-levitate-ready {
+            animation: ventureLevitateBanner 9.0s ease-in-out -1.4s infinite;
+            will-change: transform;
+        }
+        .upcoming-banner > .eyebrow,
+        .upcoming-left {
+            position: relative;
+            z-index: 2;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .venture-card:hover,
+            .upcoming-banner.is-visible:hover {
+                animation-play-state: paused;
+                border-color: var(--champagne-hairline-hover);
+                box-shadow: var(--shadow-float-hover);
+                z-index: 2;
+            }
+            .venture-card:hover::after,
+            .upcoming-banner:hover::after {
+                opacity: 1;
+            }
+            .venture-card:hover .venture-media img {
+                transform: scale(1.04);
+            }
         }
         .upcoming-left {
             display: flex;
@@ -1160,14 +1339,25 @@
             gap: var(--gap-grid);
         }
         .chef-card {
+            position: relative;
             margin: 0;
+            padding: 10px 10px 14px;
             display: flex;
             flex-direction: column;
+            background: linear-gradient(180deg, rgba(22, 22, 30, 0.76) 0%, rgba(12, 12, 16, 0.86) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--champagne-hairline);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-float);
+            transition: transform var(--dur-med) var(--ease-lux),
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
         }
         .chef-frame {
             aspect-ratio: 4 / 5;
             overflow: hidden;
-            border: 1px solid var(--hairline);
+            border: 1px solid rgba(245, 242, 234, 0.08);
             border-radius: var(--radius-sm);
             background: var(--bg-graphite);
         }
@@ -1178,28 +1368,54 @@
             object-position: center 16%;
             transition: transform 0.9s var(--ease-lux), filter 0.6s var(--ease-lux);
         }
-        @media (hover: hover) {
+        .chef-caption {
+            align-self: center;
+            margin-top: 14px;
+            padding: 7px 18px;
+            border: 1px solid var(--champagne-hairline);
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(22, 22, 30, 0.88) 0%, rgba(10, 10, 14, 0.94) 100%);
+            box-shadow: inset 0 1px 0 rgba(245, 242, 234, 0.06), 0 8px 22px rgba(0, 0, 0, 0.42);
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            color: var(--ink-ivory);
+            text-align: center;
+            max-width: 100%;
+            transition: border-color var(--dur-med) var(--ease-lux),
+                        color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
+        }
+        @media (hover: hover) and (pointer: fine) {
             .chef-frame img {
-                filter: saturate(0.72) contrast(1.04);
+                filter: saturate(0.74) contrast(1.04);
             }
+            .chef-card:nth-child(odd):hover {
+                transform: translate3d(0, -4px, 0);
+            }
+            .chef-card:nth-child(even):hover {
+                transform: translate3d(0, -6px, 0);
+            }
+            .chef-card:hover {
+                border-color: var(--champagne-hairline-hover);
+                box-shadow: var(--shadow-float-hover);
+                z-index: 2;
+            }
+            .chef-card:nth-child(2):hover { transition-delay: 15ms; }
+            .chef-card:nth-child(3):hover { transition-delay: 30ms; }
+            .chef-card:nth-child(4):hover { transition-delay: 15ms; }
+            .chef-card:nth-child(5):hover { transition-delay: 35ms; }
+            .chef-card:nth-child(6):hover { transition-delay: 50ms; }
             .chef-card:hover .chef-frame img {
                 filter: saturate(1) contrast(1.02);
                 transform: scale(1.04);
             }
             .chef-card:hover .chef-caption {
-                border-top-color: var(--gold);
+                border-color: var(--champagne-hairline-hover);
                 color: var(--gold-bright);
+                box-shadow: inset 0 1px 0 rgba(245, 242, 234, 0.08), 0 0 18px rgba(212, 175, 55, 0.14);
             }
-        }
-        .chef-caption {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid var(--hairline);
-            font-family: var(--font-display);
-            font-size: 1.25rem;
-            font-weight: 400;
-            color: var(--ink-ivory);
-            transition: border-color var(--dur-med), color var(--dur-med);
         }
 
         /* ---------- Curated Gallery ---------- */
@@ -1213,9 +1429,19 @@
             margin: 0;
             aspect-ratio: 4 / 3;
             overflow: hidden;
-            border: 1px solid var(--hairline);
+            border: 1px solid var(--champagne-hairline);
             border-radius: var(--radius-sm);
-            background: var(--bg-graphite);
+            background: var(--obsidian-glass);
+            box-shadow: var(--shadow-float);
+            transform: perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0);
+            transition: transform var(--dur-med) var(--ease-lux),
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
+        }
+        .mosaic-item.is-tilting {
+            transition: transform 90ms ease-out,
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
         }
         .mosaic-item img {
             width: 100%;
@@ -1230,9 +1456,6 @@
             background: linear-gradient(180deg, transparent 48%, rgba(7, 7, 9, 0.85) 100%);
             pointer-events: none;
         }
-        .mosaic-item:hover img {
-            transform: scale(1.06);
-        }
         .mosaic-cap {
             position: absolute;
             left: 16px;
@@ -1245,6 +1468,7 @@
             color: var(--ink-ivory);
         }
         .archive-cta {
+            position: relative;
             margin-top: clamp(32px, 4vw, 48px);
             display: flex;
             align-items: center;
@@ -1252,9 +1476,29 @@
             flex-wrap: wrap;
             gap: 20px;
             padding: 24px 28px;
-            border: 1px solid var(--hairline-strong);
-            background: var(--bg-graphite);
+            border: 1px solid var(--champagne-hairline);
+            background: linear-gradient(125deg, rgba(22, 22, 30, 0.80) 0%, rgba(12, 12, 16, 0.88) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-float);
+            transition: opacity 0.85s var(--ease-lux),
+                        transform 0.85s var(--ease-lux),
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
+        }
+        .archive-cta.is-visible {
+            transform: perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0);
+            transition: opacity 0.85s var(--ease-lux),
+                        transform var(--dur-med) var(--ease-lux),
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
+        }
+        .archive-cta.is-tilting {
+            transition: opacity 0.85s var(--ease-lux),
+                        transform 90ms ease-out,
+                        border-color var(--dur-med) var(--ease-lux),
+                        box-shadow var(--dur-med) var(--ease-lux);
         }
         .archive-cta p {
             color: var(--ink-soft);
@@ -1263,6 +1507,23 @@
         .archive-cta strong {
             color: var(--gold-bright);
             font-weight: 500;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .mosaic-item:hover {
+                position: relative;
+                z-index: 2;
+                border-color: var(--champagne-hairline-hover);
+                box-shadow: var(--shadow-float-hover);
+            }
+            .mosaic-item:hover img {
+                transform: scale(1.06);
+            }
+            .archive-cta:hover {
+                position: relative;
+                z-index: 2;
+                border-color: var(--champagne-hairline-hover);
+                box-shadow: var(--shadow-float-hover);
+            }
         }
 
         /* ---------- Achievements ---------- */
@@ -1581,9 +1842,23 @@
             .spread--reverse .spread-media {
                 order: 0;
             }
+            .experience-list {
+                padding-inline-start: 26px;
+                gap: 20px;
+            }
+            .experience-list::before {
+                left: 6px;
+            }
             .exp-row {
                 grid-template-columns: minmax(0, 1fr);
                 gap: 18px;
+                padding: 20px;
+            }
+            .exp-row::before {
+                top: 28px;
+                left: -24px;
+                width: 7px;
+                height: 7px;
             }
             .exp-index {
                 padding-top: 0;
@@ -1677,6 +1952,32 @@
             .footer-inner {
                 flex-direction: column;
                 text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .event-card,
+            .event-card.is-visible,
+            .event-card.is-visible:hover {
+                --parallax-y: 0px;
+                transform: none !important;
+            }
+            .venture-card,
+            .venture-card:nth-child(1),
+            .venture-card:nth-child(2),
+            .upcoming-banner.is-visible,
+            .upcoming-banner.is-visible.is-levitate-ready {
+                animation: none !important;
+                transform: none !important;
+            }
+            .exp-row.is-visible:hover,
+            .chef-card:hover,
+            .mosaic-item,
+            .mosaic-item:hover,
+            .archive-cta.is-visible,
+            .archive-cta:hover,
+            #open-food-gallery {
+                transform: none !important;
             }
         }
     </style>
@@ -2652,6 +2953,139 @@
                     else if (e.key === 'ArrowRight') openViewer(currentIdx + 1);
                 }
             });
+
+            /* ---------- 6. Scroll-linked Event Parallax ---------- */
+            var reducedMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+            var finePointerMQ = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+
+            var eventCards = Array.prototype.slice.call(document.querySelectorAll('#reel .event-card'));
+            if (eventCards.length && !(reducedMotionMQ && reducedMotionMQ.matches)) {
+                var parallaxTicking = false;
+                function updateEventParallax() {
+                    parallaxTicking = false;
+                    var vh = window.innerHeight || document.documentElement.clientHeight || 900;
+                    eventCards.forEach(function (card, idx) {
+                        if (!card.classList.contains('is-visible')) return;
+                        var rect = card.getBoundingClientRect();
+                        if (rect.bottom < -120 || rect.top > vh + 120) return;
+                        var progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+                        var factor = idx % 2 === 0 ? -12 : -10;
+                        var offset = Math.max(-14, Math.min(14, progress * factor));
+                        card.style.setProperty('--parallax-y', offset.toFixed(2) + 'px');
+                        if (!card.classList.contains('is-parallax-ready') && rect.top < vh * 0.85) {
+                            card.classList.add('is-parallax-ready');
+                        }
+                    });
+                }
+                function scheduleEventParallax() {
+                    if (!parallaxTicking) {
+                        parallaxTicking = true;
+                        window.requestAnimationFrame(updateEventParallax);
+                    }
+                }
+                window.addEventListener('scroll', scheduleEventParallax, { passive: true });
+                window.addEventListener('resize', scheduleEventParallax, { passive: true });
+                eventCards.forEach(function (card) {
+                    card.addEventListener('transitionend', function (e) {
+                        if (e.propertyName === 'opacity' && card.classList.contains('is-visible')) {
+                            card.classList.add('is-parallax-ready');
+                            scheduleEventParallax();
+                        }
+                    });
+                });
+                scheduleEventParallax();
+            }
+
+            var upcomingBanner = document.querySelector('#ventures .upcoming-banner');
+            if (upcomingBanner && !(reducedMotionMQ && reducedMotionMQ.matches)) {
+                function enableBannerLevitation() {
+                    if (upcomingBanner.classList.contains('is-visible')) {
+                        upcomingBanner.classList.add('is-levitate-ready');
+                    }
+                }
+                upcomingBanner.addEventListener('transitionend', function (e) {
+                    if (e.target === upcomingBanner && (e.propertyName === 'transform' || e.propertyName === 'opacity')) {
+                        enableBannerLevitation();
+                    }
+                });
+                if (upcomingBanner.classList.contains('is-visible')) {
+                    enableBannerLevitation();
+                }
+            }
+
+            /* ---------- 7. Desktop 3D Perspective Tilt ---------- */
+            if (finePointerMQ && finePointerMQ.matches && !(reducedMotionMQ && reducedMotionMQ.matches)) {
+                function bindTilt(el, maxDeg, liftPx) {
+                    var rafId = 0;
+                    var pendingEvent = null;
+                    function applyTilt() {
+                        rafId = 0;
+                        if (!pendingEvent) return;
+                        var rect = el.getBoundingClientRect();
+                        if (!rect.width || !rect.height) return;
+                        var px = (pendingEvent.clientX - rect.left) / rect.width;
+                        var py = (pendingEvent.clientY - rect.top) / rect.height;
+                        var rx = ((0.5 - py) * 2 * maxDeg).toFixed(2);
+                        var ry = ((px - 0.5) * 2 * maxDeg).toFixed(2);
+                        el.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translate3d(0, ' + (-liftPx) + 'px, 0)';
+                    }
+                    el.addEventListener('pointerenter', function () {
+                        el.classList.add('is-tilting');
+                    });
+                    el.addEventListener('pointermove', function (e) {
+                        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+                        pendingEvent = e;
+                        if (!rafId) rafId = window.requestAnimationFrame(applyTilt);
+                    });
+                    el.addEventListener('pointerleave', function () {
+                        pendingEvent = null;
+                        if (rafId) {
+                            window.cancelAnimationFrame(rafId);
+                            rafId = 0;
+                        }
+                        el.classList.remove('is-tilting');
+                        el.style.transform = '';
+                    });
+                }
+
+                document.querySelectorAll('#gallery .mosaic-item').forEach(function (item) {
+                    bindTilt(item, 4.5, 4);
+                });
+
+                var archiveCta = document.querySelector('#gallery .archive-cta');
+                if (archiveCta) {
+                    bindTilt(archiveCta, 2, 3);
+                }
+
+                var archiveBtn = document.getElementById('open-food-gallery');
+                if (archiveBtn) {
+                    var btnRaf = 0;
+                    var btnEvent = null;
+                    archiveBtn.addEventListener('pointermove', function (e) {
+                        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+                        btnEvent = e;
+                        if (!btnRaf) {
+                            btnRaf = window.requestAnimationFrame(function () {
+                                btnRaf = 0;
+                                if (!btnEvent) return;
+                                var rect = archiveBtn.getBoundingClientRect();
+                                if (!rect.width || !rect.height) return;
+                                var dx = ((btnEvent.clientX - rect.left) / rect.width - 0.5) * 6;
+                                var dy = ((btnEvent.clientY - rect.top) / rect.height - 0.5) * 4;
+                                archiveBtn.style.transform = 'translate3d(' + dx.toFixed(2) + 'px, ' + (dy - 2).toFixed(2) + 'px, 0)';
+                            });
+                        }
+                    });
+                    archiveBtn.addEventListener('pointerleave', function () {
+                        btnEvent = null;
+                        if (btnRaf) {
+                            window.cancelAnimationFrame(btnRaf);
+                            btnRaf = 0;
+                        }
+                        archiveBtn.style.transform = '';
+                    });
+                }
+            }
         })();
     </script>
 </body>
